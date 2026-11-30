@@ -1,29 +1,21 @@
 class Solution:
     def findRestaurant(self, list1: list[str], list2: list[str]) -> list[str]:
-        list1Dict = {}
+
+        hMap = {}
         result = []
-        bestSum = float('inf')
+        mini = float('inf')
 
         for i in range(len(list1)):
-            list1Dict[list1[i]] = i
+                hMap[list1[i]] = i
         
         for j in range(len(list2)):
-            if list2[j] in list1Dict:
-                sum = list1Dict[list2[j]] + j
-
-                if sum < bestSum:
-                    bestSum = sum
-                    result = [list2[j]] 
-
-                elif sum == bestSum:
-                    result.append(list2[j])
-
-        return result
+            if list2[j] in hMap:
+                summ = j + hMap[list2[j]]
+                
+                if summ < mini:
+                    mini = summ
+                    result = [list2[j]]
                     
-
-                
-                
-                
-                
-
-        
+                elif summ == mini:
+                    result.append(list2[j])
+        return result
