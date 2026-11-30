@@ -1,13 +1,13 @@
 class Solution:
     def sumOfUnique(self, nums: list[int]) -> int:
         hMap = {}
-        res = []
+        resu = 0
 
         for each in nums:
-            hMap[each] = hMap.get(each, 0)+1
+            hMap[each] = hMap.get(each,0)+1
         
-        for i in range(len(nums)):
-            if hMap[nums[i]] == 1:
-                res.append(nums[i])
+        for key, val in hMap.items():
+            if val == 1:
+                resu += key
         
-        return sum(res)
+        return resu
