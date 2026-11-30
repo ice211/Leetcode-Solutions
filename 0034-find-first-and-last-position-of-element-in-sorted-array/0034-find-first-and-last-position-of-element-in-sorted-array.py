@@ -1,32 +1,45 @@
-
 class Solution:
     def searchRange(self, nums: list[int], target: int) -> list[int]:
 
-        def binarySearch(findLeft):
-            left = 0
-            right = len(nums) - 1
-            index = -1
-
-            while left <= right:
-                mid = (left + right) // 2
-
+        def leftSweep(l,r):
+            idx = -1
+            while l <= r:
+                mid = (l+r)//2
                 if nums[mid] == target:
-                    index = mid
-
-                    if findLeft:
-                        right = mid - 1
-                    else:
-                        left = mid + 1
-
-                elif nums[mid] < target:
-                    left = mid + 1
-
+                    idx = mid
+                    r = mid-1
+                elif target > nums[mid]:
+                    l = mid + 1
                 else:
-                    right = mid - 1
+                    r = mid - 1
+            return idx
 
-            return index
+        def rightSweep(l,r):
+            idx = -1
+            while l <= r:
+                mid = (l+r)//2
+                if nums[mid] == target:
+                    idx = mid
+                    l = mid+1
+                elif target > nums[mid]:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+            return idx
 
-        first = binarySearch(True)
-        last = binarySearch(False)
+        n = len(nums)
+        l = 0
+        r = n - 1
+        while l<=r:
+            m = (l + r)//2
+            if nums[m] == target:
+                leftInd = leftSweep(0,m)
+                rightInd = rightSweep(m,r)
+                return[leftInd, rightInd]
 
-        return [first, last]
+            elif nums[m] > target:
+                r = m - 1
+            else:
+                l = m + 1 
+        return [-1,-1]
+        
