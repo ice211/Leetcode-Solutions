@@ -15,3 +15,6 @@ class Solution:
                 l = mid + 1 
                 
         return l
+
+#Time Complexity: O(log n)
+#Space Complexity: O(1) 
