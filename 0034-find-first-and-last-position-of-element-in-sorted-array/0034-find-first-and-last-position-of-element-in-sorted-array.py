@@ -36,7 +36,7 @@ class Solution:
                 savedIndex = mid
                 rightIndex = rightSweep(savedIndex, r)
                 leftIndex = leftSweep(0, savedIndex)
-                return (leftIndex, rightIndex) 
+                return [leftIndex, rightIndex] 
             elif nums[mid] < target:
                 l = mid + 1 
             else:
