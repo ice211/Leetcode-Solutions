@@ -2,16 +2,16 @@ class Solution:
     def searchInsert(self, nums: list[int], target: int) -> int:
         n = len(nums)
         l = 0
-        r = n - 1 
+        r = n - 1
 
         while l <= r:
-            m = l + ((r-l)//2)
+            mid = (l + r)//2
 
-            if nums[m] == target:
-                return m
-            elif nums[m] < target:
-                l = m + 1
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] > target:
+                r = mid - 1 
             else:
-                r = r - 1
-        return r+1
-        
+                l = mid + 1 
+                
+        return l
