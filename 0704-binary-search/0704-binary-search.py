@@ -15,3 +15,6 @@ class Solution:
                 r = mid - 1 
         
         return -1
+
+#tc = O(log n)
+#sc = O(1)
