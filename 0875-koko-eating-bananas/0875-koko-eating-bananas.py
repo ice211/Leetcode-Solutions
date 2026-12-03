@@ -4,7 +4,7 @@ class Solution:
         r = max(piles)
         result = r
 
-        while l<= r:
+        while l <= r:
             m = (l+r)//2
             hours = 0 
 
@@ -13,7 +13,7 @@ class Solution:
 
             if hours <= h:
                 result = m
-                r = m - 1 
+                r = m -1
             else:
                 l = m + 1
         return result
