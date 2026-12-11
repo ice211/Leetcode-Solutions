@@ -1,23 +1,20 @@
 class Solution:
-    def findWords(self, words: List[str]) -> List[str]:
-        row1 = set("qwertyuiop")
-        row2 = set("asdfghjkl")
-        row3 = set("zxcvbnm")
+    def findWords(self, words: list[str]) -> list[str]:
+        row1 = "qwertyuiop"
+        row2 = "asdfghjkl"
+        row3 = "zxcvbnm"
+        output = []
 
-        res= []
         for each in words:
-            ans = set()
-            for c in each:
-                if c.lower() in row1:
-                    ans.add(1)
-                elif c.lower() in row2:
-                    ans.add(2)
+            check = set()
+            for letter in each:
+                if letter.lower() in row1:
+                    check.add(1)
+                elif letter.lower() in row2:
+                    check.add(2)
                 else:
-                    ans.add(3)
-            if len(ans) == 1:
-                res.append(each)
-        return res
-
-
-
-            
+                    check.add(3)
+        
+            if len(check) == 1:
+                output.append(each)
+        return output
