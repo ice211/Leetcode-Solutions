@@ -7,12 +7,7 @@ class Solution:
 
         while r < n:
             window = int(s[l:r+1])
-            if window == 0:
-                l += 1
-                r += 1 
-                continue
-
-            if num%window == 0:
+            if window != 0 and num % window == 0:
                 count += 1 
             l+=1 
             r+=1
