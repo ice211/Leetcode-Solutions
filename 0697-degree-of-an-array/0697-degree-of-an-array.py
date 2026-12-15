@@ -1,30 +1,27 @@
 class Solution:
     def findShortestSubArray(self, nums: list[int]) -> int:
-        first, last, freq = {},{},{}
-        n = len(nums)  
-        miniLength = float("inf")
+        leftSweep, rightSweep = {}, {}
+        frequency = {}
+        n = len(nums)
+        maxFrequency = 0
+        shortest = float('inf')
 
-        for i in range(n): #finding the first occurance of each number
-            if nums[i] not in first:
-                first[nums[i]] = i
+        for each in nums:
+            frequency[each] = frequency.get(each, 0) + 1 
+        for i in range(n):
+            leftSweep[nums[i]] = i
+        for j in range(n-1,-1,-1):
+            rightSweep[nums[j]] = j
         
-        for i in range(n-1,-1,-1): #finding the last occurance of each number
-            if nums[i] not in last:
-                last[nums[i]] = i 
+        maxFrequency = max(frequency.values())
         
-        for each in nums: #finding the frequency of each number
-            freq[each] = freq.get(each,0)+1
+        for each in nums:
+            if frequency[each] == maxFrequency:
+                length = leftSweep[each] - rightSweep[each] + 1 
+                if length < shortest:
+                    shortest = length
         
-        maxFrequency = max(freq.values()) #finding the number with the max. frequency
-
-        for key, val in freq.items(): #find the minimum length with the number with maximum frequency
-            if val == maxFrequency:
-                distance = last[key] - first[key] + 1
-                if distance < miniLength:
-                    miniLength = distance
-        
-        return miniLength
-
+        return shortest
         
 
         
