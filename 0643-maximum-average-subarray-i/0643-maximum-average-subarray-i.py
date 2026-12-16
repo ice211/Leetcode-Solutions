@@ -1,20 +1,21 @@
-class Solution():
+class Solution:
     def findMaxAverage(self, nums: list[int], k: int) -> float:
-        l, r = 0, 0
-        n = len(nums)
-        summ = 0
-        maxAverage = float("-inf")
+        l = 0
+        r = 0
+        n = len(nums) 
+        s = 0 
+        maxav = float('-inf')
 
         while r < n:
+            while (r -l)+ 1 <=k:
+                s += nums[r]
+                r += 1 
+                
+            av = s / k
+            maxav = max(av,maxav)
 
-            while (r - l) + 1 <= k:
-                summ += nums[r]
-                r += 1
-
-            average = summ / k
-            maxAverage = max(maxAverage, average)
-            summ = summ - nums[l]
-
-            l += 1
-
-        return maxAverage
+            s = s - nums[l]
+            l += 1 
+        
+        return maxav
+   
