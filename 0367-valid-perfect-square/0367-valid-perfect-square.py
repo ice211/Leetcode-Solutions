@@ -4,13 +4,12 @@ class Solution:
         r = num
 
         while l <= r:
-            mid = (l + r)//2
+            mid = (l+r)//2
 
-            if mid*mid == num:
+            if (mid*mid) == num:
                 return True
-            elif mid*mid > num:
-                r = mid - 1 
+            elif (mid*mid) < num:
+                l = mid + 1 
             else:
-                l = mid + 1
-        return False 
-            
+                r = mid - 1 
+        return False
