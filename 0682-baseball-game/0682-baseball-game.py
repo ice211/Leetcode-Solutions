@@ -3,18 +3,15 @@ class Solution:
         stack = []
 
         for each in operations:
-            if each == "C":
+            if stack and each == "C":
                 stack.pop()
-
-            elif each == "D":
-                result = stack[-1] * 2
-                stack.append(result)
-
-            elif each == "+":
-                result = stack[-1] + stack[-2]
-                stack.append(result)
-
+            elif stack and each == "D":
+                stack.append(2*stack[-1])
+            elif stack and each == "+":
+                stack.append(stack[-1] + stack[-2])
             else:
                 stack.append(int(each))
-
         return sum(stack)
+
+        
+        
