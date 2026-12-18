@@ -1,19 +1,20 @@
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-        leftPass = [1] * len(nums)
-        rightPass = [1] * len(nums)
-        final = []
-        left, right = 1, 1 
+        n = len(nums)
+        left_mult = [1]*n
+        right_mult = [1]*n
+        left, right = 1,1
+        final = [0]*n
 
-        for i in range(len(nums)):
-            leftPass[i] = left
-            left *= nums[i]
+        for i in range(n):
+            left_mult[i] = left
+            left = left * nums[i]
         
-        for j in range(len(nums) - 1, -1, -1):
-            rightPass[j] = right
-            right *= nums[j]
+        for j in range(n-1,-1,-1):
+            right_mult[j] = right
+            right = right * nums[j]
         
-        for k in range(len(nums)):
-            final.append(leftPass[k] * rightPass[k])
+        for k in range(n):
+            final[k] = right_mult[k] * left_mult[k]
         
         return final
