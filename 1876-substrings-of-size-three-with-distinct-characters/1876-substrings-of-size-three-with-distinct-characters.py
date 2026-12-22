@@ -1,12 +1,12 @@
 class Solution:
     def countGoodSubstrings(self, s: str) -> int:
-        check = []
+        n = len(s)
         counter = 0
-        
 
-        for i in range(len(s)):
-            repeating=set(s[i:i+3])
+        for r in range(0,n):
+            hSet = set(s[r:r+3])
 
-            if len(repeating) == 3:
-                counter += 1 
+            if len(hSet)== 3:
+                counter += 1
+      
         return counter
