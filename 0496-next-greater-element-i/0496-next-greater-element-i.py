@@ -1,26 +1,20 @@
 class Solution:
     def nextGreaterElement(self, nums1: list[int], nums2: list[int]) -> list[int]:
-        stack = []
-        hMap = {} 
-        res = []
-        n = len(nums2)
+        index_in_nums2 = {}
+        result = []
 
-        for i in range(n-1, -1, -1):  # move right to left through nums2
+        for i in range(len(nums2)):
+            index_in_nums2[nums2[i]] = i
 
-            while stack and nums2[i] > stack[-1]: # loop until the new number is greater than the tail if the stack
-                stack.pop()
+        for num in nums1:
+            start = index_in_nums2[num] + 1
+            next_greater = -1
 
-            if stack: # after removing smaller values, top is the next greater element
-                hMap[nums2[i]] = stack[-1]
-            else: # no greater element exists to the right, assign with -1
-                hMap[nums2[i]] = -1
+            for j in range(start, len(nums2)):
+                if nums2[j] > num:
+                    next_greater = nums2[j]
+                    break
 
-            stack.append(nums2[i]) # add the number to the stack.
-        
-        for i in range(len(nums1)):
-            res.append(hMap[nums1[i]])
-        
-        return res
-# TC: O(n) - runs for n number of times depending on nums1 and nums2's length
+            result.append(next_greater)
 
-# SC: O(n) - dictionaries for storing the nums2 values. Worse case, the length is n. Also has lists but it's sc is O(1) so ignored
+        return result
