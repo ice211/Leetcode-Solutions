@@ -1,22 +1,20 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        n = len(s)
-        l,r = 0,0
-        maxi = 0
+        l = 0
+        r = 0
         count = 0
+        maxi = 0
 
-        for r in range(n):
-            if s[r] in "aeiou":
-                count += 1
+        while r < len(s):
+            while r - l + 1 <= k:
+                if s[r] in "aeiou":
+                    count += 1
+                r += 1
 
-            if (r-l)+1 > k:
-                if s[l] in "aeiou":
-                    count -=1
-                l += 1
+            maxi = max(maxi, count)
 
-            if (r - l)+1 == k:
-                maxi = max(maxi, count)
+            if s[l] in "aeiou":
+                count -= 1
+            l += 1
 
         return maxi
-                
-
