@@ -1,16 +1,12 @@
 class Solution:
     def divisorSubstrings(self, num: int, k: int) -> int:
-        s = str(num)
-        n = len(s)
-        count = 0 
-        l,r = 0, k-1
+        digits = str(num)
+        n = len(digits)
+        count = 0
 
-        while r < n:
-            window = int(s[l:r+1])
-            if window != 0 and num % window == 0:
+        for i in range(n-k+1):
+            piece = int(digits[i:i+k])
+            if piece != 0 and num % piece == 0:
                 count += 1 
-            l+=1 
-            r+=1
         return count
-
-
+            
