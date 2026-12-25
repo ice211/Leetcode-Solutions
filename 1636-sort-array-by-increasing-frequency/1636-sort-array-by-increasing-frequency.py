@@ -1,26 +1,21 @@
 class Solution:
     def frequencySort(self, nums: list[int]) -> list[int]:
-        
         hMap = {}
-        data,result = [],[]
+        valu, result = [] , []
+        #frequency = 0
+
         for each in nums:
             hMap[each] = hMap.get(each,0)+1
         
-        for key,val in hMap.items():
-            data.append([val,-key])# -key because if the frequency is the same,normally it sorts the smaller value first. we need opposite this time
+        for key, vals in hMap.items():
+            valu.append((vals,-key))
         
-        data.sort()
-        
-        for each in data:
-            frequency = each[0] 
-            number = -each[1] #reverted back to the original
+        valu.sort()
 
-            for j in range(frequency):
-                result.append(number)
-
+        for each in valu:
+            frequency = each[0]
+            for i in range(frequency):
+                result.append(-each[1])
         return result
-
-        #TC - O(n logn)
-        #SC - O(n)
-
-
+        
+        
