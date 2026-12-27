@@ -1,14 +1,14 @@
-from collections import defaultdict
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        group_anagram = defaultdict(list)
-
-        for each in strs:
-            letter_counter = [0]*26
-            for char in each:
-                letter_counter[ord(char) - ord('a')] += 1
-
-            key = tuple(letter_counter)    
-            group_anagram[key].append(each)
+        count_dictionary = defaultdict(list)
         
-        return list(group_anagram.values())
+        for each in strs:
+            fingerprint = [0]* 26
+            for char in each:
+                fingerprint[ord(char) - ord('a')] += 1 
+        
+            key = tuple(fingerprint)
+            count_dictionary[key].append(each)
+        
+        return list(count_dictionary.values())
+
