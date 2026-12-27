@@ -9,6 +9,3 @@ class Solution:
                     count = 0
                 ans = max(ans, count)
             return ans+1
-
-# TC: O(n) — you scan the string once.
-# SC: O(1) — you only use a few variables, regardless of input size.
