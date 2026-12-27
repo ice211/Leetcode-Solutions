@@ -1,23 +1,22 @@
 class Solution:
     def maxArea(self, height: list[int]) -> int:
-        l = 0 # start l at the front
-        r = len(height) - 1 # start r from the end
-        answer = 0
+        n = len(height)
+        l = 0
+        r = n - 1 
+        most_water = 0
 
         while l < r:
-            width = r - l # this gives the width of l and r
-            validHeight = min(height[l], height[r]) # we need to take the min. height because if we take the max., the water will overflow from the min.
-            area = validHeight * width
-            answer = max(answer, area) # we only need the max. area
+            distance = r - l
+            valid_height = min(height[l], height[r])
+            water_amount = distance * valid_height 
+            most_water = max(water_amount, most_water)
 
-            if height[l]<height[r]: # left side is limiting the area, so move it inward to look for a taller wall
+            if height[l] < height[r]:
                 l += 1
-            elif height[r]<height[l]: # see not above
-                r -= 1
-            else: #if height of both l and r are same, change any and the code will adjust it in the next loop
+            elif height[r] < height[l]:
+                r -= 1 
+            else:
                 l += 1
+        return most_water 
 
-        return answer
-# TC : O(n) - independent while loop for n no. of input
-# SC : O(1) - fixed number of variables regardless of input size
-            
+
