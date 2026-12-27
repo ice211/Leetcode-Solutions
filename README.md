@@ -149,6 +149,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3120-count-the-number-of-special-characters-i](https://github.com/ice211/Leetcode-Solutions/tree/master/3120-count-the-number-of-special-characters-i) |
 | [3121-count-the-number-of-special-characters-ii](https://github.com/ice211/Leetcode-Solutions/tree/master/3121-count-the-number-of-special-characters-ii) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/ice211/Leetcode-Solutions/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3894-traffic-signal-color](https://github.com/ice211/Leetcode-Solutions/tree/master/3894-traffic-signal-color) |
 ## Sorting
 |  |
 | ------- |
@@ -184,6 +185,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0946-validate-stack-sequences](https://github.com/ice211/Leetcode-Solutions/tree/master/0946-validate-stack-sequences) |
 | [2390-removing-stars-from-a-string](https://github.com/ice211/Leetcode-Solutions/tree/master/2390-removing-stars-from-a-string) |
 | [3842-toggle-light-bulbs](https://github.com/ice211/Leetcode-Solutions/tree/master/3842-toggle-light-bulbs) |
+| [3894-traffic-signal-color](https://github.com/ice211/Leetcode-Solutions/tree/master/3894-traffic-signal-color) |
 ## Counting
 |  |
 | ------- |
@@ -293,6 +295,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0367-valid-perfect-square](https://github.com/ice211/Leetcode-Solutions/tree/master/0367-valid-perfect-square) |
 | [1512-number-of-good-pairs](https://github.com/ice211/Leetcode-Solutions/tree/master/1512-number-of-good-pairs) |
 | [2269-find-the-k-beauty-of-a-number](https://github.com/ice211/Leetcode-Solutions/tree/master/2269-find-the-k-beauty-of-a-number) |
+| [3894-traffic-signal-color](https://github.com/ice211/Leetcode-Solutions/tree/master/3894-traffic-signal-color) |
 ## Binary Search
 |  |
 | ------- |
