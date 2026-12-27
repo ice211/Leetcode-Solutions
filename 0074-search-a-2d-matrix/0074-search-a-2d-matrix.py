@@ -1,21 +1,22 @@
 class Solution:
     def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
-        totalRows = len(matrix)
-        totalCols = len(matrix[0])
+        rows = len(matrix)
+        cols = len(matrix[0])
+        total_integers = rows * cols
 
         l = 0
-        r = totalRows * totalCols - 1 
-        
+        r = total_integers - 1 
+
         while l<=r:
-            mid = (l + r)//2
-            checkRow = mid//totalCols
-            checkCol = mid%totalCols
+            mid = (l+r)//2
 
-            if matrix[checkRow][checkCol] == target:
+            target_row = mid // cols 
+            target_col = mid % cols
+            
+            if matrix[target_row][target_col] == target:
                 return True
-            elif matrix[checkRow][checkCol] > target:
-                r = mid - 1 
+            elif matrix[target_row][target_col] < target:
+                l = mid + 1
             else:
-                l = mid + 1 
+                r = mid - 1 
         return False
-
