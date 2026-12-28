@@ -1,19 +1,17 @@
 class Solution:
     def removeOuterParentheses(self, s: str) -> str:
-        stack = []
-        result = []
+        stack, result = [], []
 
         for each in s:
-            if stack:
+            if not stack:
+                stack.append(each)
+
+            elif stack:
                 if each == "(":
-                    result.append(each)
                     stack.append(each)
+                    result.append(each)
                 else:
                     stack.pop()
-
                     if stack:
-                        result.append(")")
-
-            else:
-                    stack.append(each)
-        return "".join(result)
+                        result.append(each)
+        return "".join(result)  
