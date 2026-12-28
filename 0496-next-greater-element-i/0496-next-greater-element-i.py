@@ -1,21 +1,20 @@
 class Solution:
     def nextGreaterElement(self, nums1: list[int], nums2: list[int]) -> list[int]:
-        stack, result = [], []
-        next_greater = {}
+        nums2_dict = {}
+        result = []
 
-        for each in reversed(nums2): 
-            while stack and stack[-1] < each: #2,3
-                stack.pop() #3,1,2
-                
-            if not stack: 
-                next_greater[each] = -1
-            else:
-                next_greater[each] = stack[-1]
-
-            stack.append(each) #1
-           
-        for each in nums1:
-            value = next_greater[each]
-            result.append(value)
+        for i in range(len(nums2)):
+            nums2_dict[nums2[i]] = i
         
-        return result
+        for each in nums1:
+            next_greater = - 1
+            
+            starting_index = nums2_dict[each]
+
+            for j in range(starting_index, len(nums2)):
+                if nums2[j] > each:
+                        next_greater = nums2[j]
+                        break
+            result.append(next_greater)
+        
+        return result 
