@@ -1,19 +1,18 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        hMap = {}
+        count_dictionary = {}
 
         for each in s:
-            hMap[each] = hMap.get(each,0)+1
+            count_dictionary[each] = count_dictionary.get(each,0)+1
         
         for each in t:
-            if each not in hMap:
+            if each not in count_dictionary:
                 return False
             else:
-                hMap[each] -= 1 
+                count_dictionary[each] -= 1 
         
-        for val in hMap.values():
+        for key, val in count_dictionary.items():
             if val != 0:
                 return False
-
         return True
-            
+             
