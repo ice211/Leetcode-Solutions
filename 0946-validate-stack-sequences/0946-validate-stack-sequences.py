@@ -1,16 +1,14 @@
 class Solution:
     def validateStackSequences(self, pushed: list[int], popped: list[int]) -> bool:
         stack = []
+        pop_num_index = 0
 
         for each in pushed:
             stack.append(each)
-            
-            while stack and stack[-1] == popped[0]:
-                stack.pop()
-                popped.pop(0)
+            while stack and stack[-1] == popped[pop_num_index]: 
+                    stack.pop()
+                    pop_num_index += 1
         
-        if not stack: return True
+        if not stack:
+            return True
         return False
-
-
-   
